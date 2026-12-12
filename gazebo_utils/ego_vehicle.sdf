@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="realistic_passenger_car">
+    <pose>0 0 0 0 0 0</pose>
+    <static>false</static>
+    <self_collide>false</self_collide>
+
+    <!-- Coordinate convention: +X forward, +Y left, +Z upward. -->
+    <link name="chassis">
+      <pose>0 0 0.62 0 0 0</pose>
+      <inertial>
+        <mass>1050</mass>
+        <inertia>
+          <ixx>520</ixx><iyy>1450</iyy><izz>1650</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Main lower body -->
+      <collision name="body_collision">
+        <geometry><box><size>4.35 1.78 0.72</size></box></geometry>
+      </collision>
+      <visual name="lower_body">
+        <geometry><box><size>4.35 1.78 0.72</size></box></geometry>
+        <material>
+          <ambient>0.12 0.28 0.62 1</ambient>
+          <diffuse>0.12 0.28 0.72 1</diffuse>
+          <specular>0.55 0.55 0.62 1</specular>
+          <shininess>80</shininess>
+        </material>
+      </visual>
+
+      <!-- Bonnet and boot subtly raised from the main body -->
+      <visual name="bonnet">
+        <pose>1.28 0 0.29 0 0 0</pose>
+        <geometry><box><size>1.10 1.70 0.16</size></box></geometry>
+        <material><ambient>0.12 0.28 0.62 1</ambient><diffuse>0.12 0.28 0.72 1</diffuse><specular>0.55 0.55 0.62 1</specular></material>
+      </visual>
+      <visual name="boot_lid">
+        <pose>-1.55 0 0.28 0 0 0</pose>
+        <geometry><box><size>0.75 1.68 0.14</size></box></geometry>
+        <material><ambient>0.12 0.28 0.62 1</ambient><diffuse>0.12 0.28 0.72 1</diffuse><specular>0.55 0.55 0.62 1</specular></material>
+      </visual>
+
+      <!-- Passenger cabin -->
+      <visual name="cabin">
+        <pose>-0.12 0 0.66 0 0 0</pose>
+        <geometry><box><size>2.25 1.48 0.88</size></box></geometry>
+        <material><ambient>0.10 0.24 0.52 1</ambient><diffuse>0.10 0.24 0.58 1</diffuse><specular>0.5 0.5 0.58 1</specular></material>
+      </visual>
+
+      <!-- Dark glazed areas on both sides -->
+      <visual name="left_side_glass">
+        <pose>-0.12 0.751 0.70 0 0 0</pose>
+        <geometry><box><size>1.92 0.018 0.58</size></box></geometry>
+        <material><ambient>0.025 0.045 0.065 1</ambient><diffuse>0.035 0.065 0.09 1</diffuse><specular>0.8 0.8 0.8 1</specular></material>
+      </visual>
+      <visual name="right_side_glass">
+        <pose>-0.12 -0.751 0.70 0 0 0</pose>
+        <geometry><box><size>1.92 0.018 0.58</size></box></geometry>
+        <material><ambient>0.025 0.045 0.065 1</ambient><diffuse>0.035 0.065 0.09 1</diffuse><specular>0.8 0.8 0.8 1</specular></material>
+      </visual>
+      <visual name="front_windscreen">
+        <pose>0.995 0 0.72 0 0.30 0</pose>
+        <geometry><box><size>0.025 1.38 0.64</size></box></geometry>
+        <material><ambient>0.025 0.045 0.065 1</ambient><diffuse>0.035 0.065 0.09 1</diffuse><specular>0.8 0.8 0.8 1</specular></material>
+      </visual>
+      <visual name="rear_windscreen">
+        <pose>-1.235 0 0.72 0 -0.30 0</pose>
+        <geometry><box><size>0.025 1.38 0.64</size></box></geometry>
+        <material><ambient>0.025 0.045 0.065 1</ambient><diffuse>0.035 0.065 0.09 1</diffuse><specular>0.8 0.8 0.8 1</specular></material>
+      </visual>
+
+      <!-- Front grille, bumpers, lights and rear lights -->
+      <visual name="front_grille">
+        <pose>2.185 0 0.47 0 0 0</pose>
+        <geometry><box><size>0.025 0.72 0.22</size></box></geometry>
+        <material><ambient>0.025 0.025 0.03 1</ambient><diffuse>0.035 0.035 0.04 1</diffuse></material>
+      </visual>
+      <visual name="front_bumper">
+        <pose>2.18 0 0.20 0 0 0</pose>
+        <geometry><box><size>0.18 1.82 0.18</size></box></geometry>
+        <material><ambient>0.07 0.08 0.10 1</ambient><diffuse>0.08 0.09 0.11 1</diffuse></material>
+      </visual>
+      <visual name="rear_bumper">
+        <pose>-2.18 0 0.20 0 0 0</pose>
+        <geometry><box><size>0.18 1.82 0.18</size></box></geometry>
+        <material><ambient>0.07 0.08 0.10 1</ambient><diffuse>0.08 0.09 0.11 1</diffuse></material>
+      </visual>
+      <visual name="left_headlamp">
+        <pose>2.19 0.59 0.55 0 0 0</pose>
+        <geometry><box><size>0.035 0.42 0.16</size></box></geometry>
+        <material><ambient>0.95 0.88 0.62 1</ambient><diffuse>1 0.94 0.72 1</diffuse><emissive>0.25 0.22 0.12 1</emissive></material>
+      </visual>
+      <visual name="right_headlamp">
+        <pose>2.19 -0.59 0.55 0 0 0</pose>
+        <geometry><box><size>0.035 0.42 0.16</size></box></geometry>
+        <material><ambient>0.95 0.88 0.62 1</ambient><diffuse>1 0.94 0.72 1</diffuse><emissive>0.25 0.22 0.12 1</emissive></material>
+      </visual>
+      <visual name="left_tail_lamp">
+        <pose>-2.19 0.61 0.55 0 0 0</pose>
+        <geometry><box><size>0.035 0.36 0.17</size></box></geometry>
+        <material><ambient>0.55 0.015 0.02 1</ambient><diffuse>0.8 0.025 0.03 1</diffuse></material>
+      </visual>
+      <visual name="right_tail_lamp">
+        <pose>-2.19 -0.61 0.55 0 0 0</pose>
+        <geometry><box><size>0.035 0.36 0.17</size></box></geometry>
+        <material><ambient>0.55 0.015 0.02 1</ambient><diffuse>0.8 0.025 0.03 1</diffuse></material>
+      </visual>
+
+      <!-- Door handles and side mirrors -->
+      <visual name="left_front_handle">
+        <pose>0.45 0.90 0.48 0 0 0</pose>
+        <geometry><box><size>0.22 0.025 0.045</size></box></geometry>
+        <material><ambient>0.7 0.7 0.72 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material>
+      </visual>
+      <visual name="right_front_handle">
+        <pose>0.45 -0.90 0.48 0 0 0</pose>
+        <geometry><box><size>0.22 0.025 0.045</size></box></geometry>
+        <material><ambient>0.7 0.7 0.72 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material>
+      </visual>
+      <visual name="left_mirror">
+        <pose>0.78 0.91 0.78 0 0 0</pose>
+        <geometry><box><size>0.22 0.16 0.13</size></box></geometry>
+        <material><ambient>0.08 0.09 0.11 1</ambient><diffuse>0.09 0.10 0.12 1</diffuse></material>
+      </visual>
+      <visual name="right_mirror">
+        <pose>0.78 -0.91 0.78 0 0 0</pose>
+        <geometry><box><size>0.22 0.16 0.13</size></box></geometry>
+        <material><ambient>0.08 0.09 0.11 1</ambient><diffuse>0.09 0.10 0.12 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Four independently rotating wheels. Wheel axis is along Y. -->
+    <link name="front_left_wheel">
+      <pose>1.32 0.88 0.34 1.5707963 0 0</pose>
+      <inertial><mass>18</mass><inertia><ixx>0.75</ixx><iyy>0.75</iyy><izz>0.75</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="tire_collision"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry></collision>
+      <visual name="rubber_tire"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry><material><ambient>0.018 0.018 0.02 1</ambient><diffuse>0.025 0.025 0.028 1</diffuse></material></visual>
+      <visual name="alloy_rim"><pose>0 0 0.116 0 0 0</pose><geometry><cylinder><radius>0.235</radius><length>0.012</length></cylinder></geometry><material><ambient>0.55 0.57 0.60 1</ambient><diffuse>0.72 0.74 0.78 1</diffuse><specular>0.8 0.8 0.8 1</specular></material></visual>
+      <visual name="wheel_hub"><pose>0 0 0.126 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.018</length></cylinder></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.35 0.36 0.38 1</diffuse></material></visual>
+    </link>
+
+    <link name="front_right_wheel">
+      <pose>1.32 -0.88 0.34 1.5707963 0 0</pose>
+      <inertial><mass>18</mass><inertia><ixx>0.75</ixx><iyy>0.75</iyy><izz>0.75</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="tire_collision"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry></collision>
+      <visual name="rubber_tire"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry><material><ambient>0.018 0.018 0.02 1</ambient><diffuse>0.025 0.025 0.028 1</diffuse></material></visual>
+      <visual name="alloy_rim"><pose>0 0 -0.116 0 0 0</pose><geometry><cylinder><radius>0.235</radius><length>0.012</length></cylinder></geometry><material><ambient>0.55 0.57 0.60 1</ambient><diffuse>0.72 0.74 0.78 1</diffuse><specular>0.8 0.8 0.8 1</specular></material></visual>
+      <visual name="wheel_hub"><pose>0 0 -0.126 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.018</length></cylinder></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.35 0.36 0.38 1</diffuse></material></visual>
+    </link>
+
+    <link name="rear_left_wheel">
+      <pose>-1.32 0.88 0.34 1.5707963 0 0</pose>
+      <inertial><mass>18</mass><inertia><ixx>0.75</ixx><iyy>0.75</iyy><izz>0.75</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="tire_collision"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry></collision>
+      <visual name="rubber_tire"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry><material><ambient>0.018 0.018 0.02 1</ambient><diffuse>0.025 0.025 0.028 1</diffuse></material></visual>
+      <visual name="alloy_rim"><pose>0 0 0.116 0 0 0</pose><geometry><cylinder><radius>0.235</radius><length>0.012</length></cylinder></geometry><material><ambient>0.55 0.57 0.60 1</ambient><diffuse>0.72 0.74 0.78 1</diffuse><specular>0.8 0.8 0.8 1</specular></material></visual>
+      <visual name="wheel_hub"><pose>0 0 0.126 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.018</length></cylinder></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.35 0.36 0.38 1</diffuse></material></visual>
+    </link>
+
+    <link name="rear_right_wheel">
+      <pose>-1.32 -0.88 0.34 1.5707963 0 0</pose>
+      <inertial><mass>18</mass><inertia><ixx>0.75</ixx><iyy>0.75</iyy><izz>0.75</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="tire_collision"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry></collision>
+      <visual name="rubber_tire"><geometry><cylinder><radius>0.34</radius><length>0.22</length></cylinder></geometry><material><ambient>0.018 0.018 0.02 1</ambient><diffuse>0.025 0.025 0.028 1</diffuse></material></visual>
+      <visual name="alloy_rim"><pose>0 0 -0.116 0 0 0</pose><geometry><cylinder><radius>0.235</radius><length>0.012</length></cylinder></geometry><material><ambient>0.55 0.57 0.60 1</ambient><diffuse>0.72 0.74 0.78 1</diffuse><specular>0.8 0.8 0.8 1</specular></material></visual>
+      <visual name="wheel_hub"><pose>0 0 -0.126 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.018</length></cylinder></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.35 0.36 0.38 1</diffuse></material></visual>
+    </link>
+
+    <joint name="front_left_axle" type="revolute">
+      <parent>chassis</parent><child>front_left_wheel</child>
+      <pose>1.32 0.88 0.34 0 0 0</pose><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper><effort>250</effort><velocity>100</velocity></limit></axis>
+    </joint>
+    <joint name="front_right_axle" type="revolute">
+      <parent>chassis</parent><child>front_right_wheel</child>
+      <pose>1.32 -0.88 0.34 0 0 0</pose><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper><effort>250</effort><velocity>100</velocity></limit></axis>
+    </joint>
+    <joint name="rear_left_axle" type="revolute">
+      <parent>chassis</parent><child>rear_left_wheel</child>
+      <pose>-1.32 0.88 0.34 0 0 0</pose><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper><effort>250</effort><velocity>100</velocity></limit></axis>
+    </joint>
+    <joint name="rear_right_axle" type="revolute">
+      <parent>chassis</parent><child>rear_right_wheel</child>
+      <pose>-1.32 -0.88 0.34 0 0 0</pose><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper><effort>250</effort><velocity>100</velocity></limit></axis>
+    </joint>
+  </model>
+</sdf>
