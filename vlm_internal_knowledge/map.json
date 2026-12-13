@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "description": "Semi-urban test map (Gazebo world semi_urban_track). Lane graph, landmarks and obstacles.",
+  "frame": {"name": "world", "units": "m", "axes": "+x east, +y north, yaw 0 = +x, positive yaw = counter-clockwise (left)"},
+  "traffic": {
+    "drive_side": "left",
+    "ring_rule": "outer lanes run clockwise, inner lanes run counter-clockwise",
+    "lane_width_m": 4.0,
+    "road_width_m": 8.0,
+    "ego": {"wheelbase_m": 2.7, "length_m": 4.4, "width_m": 1.8, "min_turn_radius_m": 5.0, "max_speed_mps": 20},
+    "recommended_speed_mps": {"loop": 8, "side_road": 6, "parking_lot": 3, "bank_bays": 2, "junction_turns": 4}
+  },
+  "lanes": [
+    {
+      "id": "O_N",
+      "dir": "eastbound",
+      "ring": "clockwise/outer",
+      "path": [[-26, 22], [26, 22]],
+      "width": 4.0,
+      "connects_to": ["C_O_NE"],
+      "fed_by": ["C_O_NW"]
+    },
+    {
+      "id": "O_E",
+      "dir": "southbound",
+      "ring": "clockwise/outer",
+      "path": [[32, 16], [32, -16]],
+      "width": 4.0,
+      "connects_to": ["C_O_SE", "BAY_B2_APPROACH", "BAY_B5_APPROACH", "BAY_B8_APPROACH"],
+      "fed_by": ["C_O_NE"]
+    },
+    {
+      "id": "O_S",
+      "dir": "westbound",
+      "ring": "clockwise/outer",
+      "path": [[26, -22], [-26, -22]],
+      "width": 4.0,
+      "connects_to": ["C_O_SW", "LOT_IN_L"],
+      "fed_by": ["C_O_SE", "LOT_OUT_L"]
+    },
+    {
+      "id": "O_W",
+      "dir": "northbound",
+      "ring": "clockwise/outer",
+      "path": [[-32, -16], [-32, 16]],
+      "width": 4.0,
+      "connects_to": ["C_O_NW", "J_W_OW_to_SROUT"],
+      "fed_by": ["C_O_SW", "J_W_SRIN_to_OW"]
+    },
+    {
+      "id": "I_N",
+      "dir": "westbound",
+      "ring": "counterclockwise/inner",
+      "path": [[22, 18], [-22, 18]],
+      "width": 4.0,
+      "connects_to": ["C_I_NW"],
+      "fed_by": ["C_I_NE"]
+    },
+    {
+      "id": "I_W",
+      "dir": "southbound",
+      "ring": "counterclockwise/inner",
+      "path": [[-28, 12], [-28, -12]],
+      "width": 4.0,
+      "connects_to": ["C_I_SW", "J_W_IW_to_SROUT"],
+      "fed_by": ["C_I_NW", "J_W_SRIN_to_IW"]
+    },
+    {
+      "id": "I_S",
+      "dir": "eastbound",
+      "ring": "counterclockwise/inner",
+      "path": [[-22, -18], [22, -18]],
+      "width": 4.0,
+      "connects_to": ["C_I_SE", "LOT_IN_R"],
+      "fed_by": ["C_I_SW", "LOT_OUT_R"]
+    },
+    {
+      "id": "I_E",
+      "dir": "northbound",
+      "ring": "counterclockwise/inner",
+      "path": [[28, -12], [28, 12]],
+      "width": 4.0,
+      "connects_to": ["C_I_NE"],
+      "fed_by": ["C_I_SE"]
+    },
+    {
+      "id": "SR_IN",
+      "dir": "eastbound",
+      "note": "west side road, towards the loop; dead end beyond x=-70, no turnaround modelled",
+      "path": [[-70, 2], [-34, 2]],
+      "width": 4.0,
+      "connects_to": ["J_W_SRIN_to_OW", "J_W_SRIN_to_IW"],
+      "fed_by": []
+    },
+    {
+      "id": "SR_OUT",
+      "dir": "westbound",
+      "note": "west side road, away from the loop",
+      "path": [[-34, -2], [-70, -2]],
+      "width": 4.0,
+      "connects_to": [],
+      "fed_by": ["J_W_OW_to_SROUT", "J_W_IW_to_SROUT"]
+    },
+    {
+      "id": "LOT_IN",
+      "dir": "southbound",
+      "note": "parking lot entry lane (one-way)",
+      "path": [[17.5, -24], [17.5, -28]],
+      "width": 4.0,
+      "connects_to": ["LOT_TURN_W"],
+      "fed_by": ["LOT_IN_L", "LOT_IN_R"]
+    },
+    {
+      "id": "LOT_AISLE",
+      "dir": "westbound",
+      "note": "parking lot aisle (one-way)",
+      "path": [[11.5, -34], [-11.5, -34]],
+      "width": 4.0,
+      "connects_to": ["LOT_TURN_N"],
+      "fed_by": ["LOT_TURN_W"]
+    },
+    {
+      "id": "LOT_OUT",
+      "dir": "northbound",
+      "note": "parking lot exit lane (one-way)",
+      "path": [[-17.5, -28], [-17.5, -24]],
+      "width": 4.0,
+      "connects_to": ["LOT_OUT_L", "LOT_OUT_R"],
+      "fed_by": ["LOT_TURN_N"]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "C_O_NE",
+      "from": "O_N",
+      "to": "O_E",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[26.0, 22.0], [28.3, 21.54], [30.24, 20.24], [31.54, 18.3], [32.0, 16.0]]
+    },
+    {
+      "id": "C_O_SE",
+      "from": "O_E",
+      "to": "O_S",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[32.0, -16.0], [31.54, -18.3], [30.24, -20.24], [28.3, -21.54], [26.0, -22.0]]
+    },
+    {
+      "id": "C_O_SW",
+      "from": "O_S",
+      "to": "O_W",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-26.0, -22.0], [-28.3, -21.54], [-30.24, -20.24], [-31.54, -18.3], [-32.0, -16.0]]
+    },
+    {
+      "id": "C_O_NW",
+      "from": "O_W",
+      "to": "O_N",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-32.0, 16.0], [-31.54, 18.3], [-30.24, 20.24], [-28.3, 21.54], [-26.0, 22.0]]
+    },
+    {
+      "id": "C_I_SW",
+      "from": "I_W",
+      "to": "I_S",
+      "type": "left",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-28.0, -12.0], [-27.54, -14.3], [-26.24, -16.24], [-24.3, -17.54], [-22.0, -18.0]]
+    },
+    {
+      "id": "C_I_SE",
+      "from": "I_S",
+      "to": "I_E",
+      "type": "left",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[22.0, -18.0], [24.3, -17.54], [26.24, -16.24], [27.54, -14.3], [28.0, -12.0]]
+    },
+    {
+      "id": "C_I_NE",
+      "from": "I_E",
+      "to": "I_N",
+      "type": "left",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[28.0, 12.0], [27.54, 14.3], [26.24, 16.24], [24.3, 17.54], [22.0, 18.0]]
+    },
+    {
+      "id": "C_I_NW",
+      "from": "I_N",
+      "to": "I_W",
+      "type": "left",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-22.0, 18.0], [-24.3, 17.54], [-26.24, 16.24], [-27.54, 14.3], [-28.0, 12.0]]
+    },
+    {
+      "id": "J_W_SRIN_to_OW",
+      "from": "SR_IN",
+      "to": "O_W",
+      "type": "left",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-38.0, 2.0], [-35.7, 2.46], [-33.76, 3.76], [-32.46, 5.7], [-32.0, 8.0]]
+    },
+    {
+      "id": "J_W_SRIN_to_IW",
+      "from": "SR_IN",
+      "to": "I_W",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-34.0, 2.0], [-31.7, 1.54], [-29.76, 0.24], [-28.46, -1.7], [-28.0, -4.0]]
+    },
+    {
+      "id": "J_W_OW_to_SROUT",
+      "from": "O_W",
+      "to": "SR_OUT",
+      "type": "left",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-32.0, -8.0], [-32.46, -5.7], [-33.76, -3.76], [-35.7, -2.46], [-38.0, -2.0]]
+    },
+    {
+      "id": "J_W_IW_to_SROUT",
+      "from": "I_W",
+      "to": "SR_OUT",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-28.0, 4.0], [-28.46, 1.7], [-29.76, -0.24], [-31.7, -1.54], [-34.0, -2.0]]
+    },
+    {
+      "id": "LOT_IN_L",
+      "from": "O_S",
+      "to": "LOT_IN",
+      "type": "left",
+      "radius": 5,
+      "kind": "turn",
+      "max_speed_mps": 2,
+      "path": [[22.0, -22.0], [20.09, -22.38], [18.46, -23.46], [17.38, -25.09], [17.0, -27.0]]
+    },
+    {
+      "id": "LOT_IN_R",
+      "from": "I_S",
+      "to": "LOT_IN",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[11.5, -18.0], [13.8, -18.46], [15.74, -19.76], [17.04, -21.7], [17.5, -24.0]]
+    },
+    {
+      "id": "LOT_TURN_W",
+      "from": "LOT_IN",
+      "to": "LOT_AISLE",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[17.5, -28.0], [17.04, -30.3], [15.74, -32.24], [13.8, -33.54], [11.5, -34.0]]
+    },
+    {
+      "id": "LOT_TURN_N",
+      "from": "LOT_AISLE",
+      "to": "LOT_OUT",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-11.5, -34.0], [-13.8, -33.54], [-15.74, -32.24], [-17.04, -30.3], [-17.5, -28.0]]
+    },
+    {
+      "id": "LOT_OUT_L",
+      "from": "LOT_OUT",
+      "to": "O_S",
+      "type": "left",
+      "radius": 5,
+      "kind": "turn",
+      "max_speed_mps": 2,
+      "path": [[-17.0, -27.0], [-17.38, -25.09], [-18.46, -23.46], [-20.09, -22.38], [-22.0, -22.0]]
+    },
+    {
+      "id": "LOT_OUT_R",
+      "from": "LOT_OUT",
+      "to": "I_S",
+      "type": "right",
+      "radius": 6,
+      "kind": "turn",
+      "max_speed_mps": 4,
+      "path": [[-17.5, -24.0], [-17.04, -21.7], [-15.74, -19.76], [-13.8, -18.46], [-11.5, -18.0]]
+    },
+    {
+      "id": "BAY_B2_APPROACH",
+      "from": "O_E",
+      "to": "B2",
+      "type": "left",
+      "radius": 5,
+      "kind": "parking_approach",
+      "max_speed_mps": 2,
+      "path": [[31.5, -1.25], [31.88, -3.16], [32.96, -4.79], [34.59, -5.87], [36.5, -6.25]]
+    },
+    {
+      "id": "BAY_B5_APPROACH",
+      "from": "O_E",
+      "to": "B5",
+      "type": "left",
+      "radius": 5,
+      "kind": "parking_approach",
+      "max_speed_mps": 2,
+      "path": [[31.5, 6.25], [31.88, 4.34], [32.96, 2.71], [34.59, 1.63], [36.5, 1.25]]
+    },
+    {
+      "id": "BAY_B8_APPROACH",
+      "from": "O_E",
+      "to": "B8",
+      "type": "left",
+      "radius": 5,
+      "kind": "parking_approach",
+      "max_speed_mps": 2,
+      "path": [[31.5, 13.75], [31.88, 11.84], [32.96, 10.21], [34.59, 9.13], [36.5, 8.75]]
+    }
+  ],
+  "connector_note": "connectors may start or end up to 0.5 m off a lane centreline (gate left turns and bay approaches); blend into the lane. Radius-5 connectors are at the steering limit: drive them at max_speed_mps or less.",
+  "drivable_areas": {
+    "rects_cx_cy_sx_sy": [[0.0, 20.0, 68.0, 8.0], [0.0, -20.0, 68.0, 8.0], [30.0, 0.0, 8.0, 32.0], [-30.0, 0.0, 8.0, 32.0], [-56.0, 0.0, 44.0, 8.0], [36.5, 0.0, 5.0, 24.0], [0.0, -34.0, 42.0, 20.0]],
+    "circle_cx_cy_r": [-78.0, 0.0, 8.0],
+    "note": "lane centerlines and connectors lie inside these; everything else (grass, footpaths) is off-limits"
+  },
+  "junctions": [
+    {
+      "id": "west_T",
+      "at": [-34, 0],
+      "type": "T",
+      "roads": ["loop west road", "west side road"],
+      "rule": "give way to loop traffic; stop line on SR_IN at x=-41"
+    },
+    {
+      "id": "lot_entry_T",
+      "at": [17.5, -24],
+      "type": "T",
+      "roads": ["south road", "lot entry"],
+      "rule": "enter from O_S (left turn) or I_S (right turn, cross O_S)"
+    },
+    {
+      "id": "lot_exit_T",
+      "at": [-17.5, -24],
+      "type": "T",
+      "roads": ["south road", "lot exit"],
+      "rule": "give way to the south road; left onto O_S or right onto I_S"
+    }
+  ],
+  "crossings": [
+    {
+      "id": "zebra_east",
+      "rect": [30, 13.25, 8, 2.4],
+      "across": "east road, just north of the bank bays",
+      "joins": "inner footpath <-> bank footpath"
+    },
+    {
+      "id": "zebra_west",
+      "rect": [-38, 0, 3, 8],
+      "across": "west side road, at the junction with the loop",
+      "joins": "north and south side-road footpaths"
+    }
+  ],
+  "give_way_lines": [
+    {"at": [-41, 2], "lane": "SR_IN"},
+    {"at": [-17.5, -25.8], "lane": "LOT_OUT"}
+  ],
+  "landmarks": {
+    "ego_spawn": {"x": -48, "y": 2, "yaw_deg": 0, "lane": "SR_IN"},
+    "bank": {
+      "footprint_cx_cy_sx_sy": [50.0, 0.0, 12.0, 20.0],
+      "door": [43.95, 0],
+      "footpath_x_range": [39, 41.5],
+      "faces": "west, towards the bays",
+      "bays": [
+        {"id": "B1", "park_pose": {"x": 36.5, "y": -8.75, "yaw_deg": 0}, "occupied": true},
+        {"id": "B2", "park_pose": {"x": 36.5, "y": -6.25, "yaw_deg": 0}, "occupied": false},
+        {"id": "B3", "park_pose": {"x": 36.5, "y": -3.75, "yaw_deg": 0}, "occupied": true},
+        {"id": "B4", "park_pose": {"x": 36.5, "y": -1.25, "yaw_deg": 0}, "occupied": true},
+        {"id": "B5", "park_pose": {"x": 36.5, "y": 1.25, "yaw_deg": 0}, "occupied": false},
+        {"id": "B6", "park_pose": {"x": 36.5, "y": 3.75, "yaw_deg": 0}, "occupied": true},
+        {"id": "B7", "park_pose": {"x": 36.5, "y": 6.25, "yaw_deg": 0}, "occupied": true},
+        {"id": "B8", "park_pose": {"x": 36.5, "y": 8.75, "yaw_deg": 0}, "occupied": false}
+      ],
+      "bays_note": "8 perpendicular bays, 2.5 m x 5 m, bay x range 34..39; B1 is the southernmost; park nose-in heading east; parked cars are static in the world file; the car must arrive with yaw 0 at park_pose"
+    },
+    "parking_lot": {
+      "compound_rect_cx_cy_sx_sy": [0, -34, 42.8, 20.4],
+      "entry_gate": [17.5, -24.5],
+      "exit_gate": [-17.5, -24.5],
+      "gate_width_m": 4,
+      "flow": "one-way: entry gate (east end) -> aisle heading west at y=-34 -> exit gate (west end)",
+      "stall_rows": {
+        "north_row_y": -28.5,
+        "south_row_y": -39.5,
+        "stall_x_centres": [-13.75, -11.25, -8.75, -6.25, -3.75, -1.25, 1.25, 3.75, 6.25, 8.75, 11.25, 13.75],
+        "stall_size_m": [2.5, 5.0]
+      },
+      "occupied_stalls_x": {
+        "north_row": [-13.75, -11.25, -8.75, -1.25, 1.25, 6.25, 11.25, 13.75],
+        "south_row": [-3.75, 1.25, 3.75, 6.25, 8.75, 11.25, 13.75]
+      }
+    },
+    "shop": {"footprint_cx_cy_sx_sy": [32.0, -35.0, 10.0, 12.0], "note": "building next to the parking lot"},
+    "west_side_road": {"junction": [-34, 0], "length_m": 44, "dead_end_x": -78, "houses": "both sides"}
+  },
+  "obstacles": {
+    "buildings": [
+      {"id": "building_0", "rect": [-14.0, 5.0, 10.0, 7.0], "height": 9.0},
+      {"id": "building_1", "rect": [-1.0, 6.0, 8.0, 6.0], "height": 6.0},
+      {"id": "building_2", "rect": [12.0, 2.0, 12.0, 10.0], "height": 12.0},
+      {"id": "building_3", "rect": [-12.0, -7.0, 8.0, 5.0], "height": 4.0},
+      {"id": "building_4", "rect": [3.0, -6.0, 6.0, 5.0], "height": 5.0},
+      {"id": "building_5", "rect": [-24.0, 31.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_6", "rect": [-8.0, 31.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_7", "rect": [8.0, 31.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_8", "rect": [24.0, 31.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_9", "rect": [43.0, 18.0, 8.0, 8.0], "height": 7.0},
+      {"id": "building_10", "rect": [-43.0, -12.0, 8.0, 8.0], "height": 8.0},
+      {"id": "building_11", "rect": [-43.0, 18.0, 8.0, 8.0], "height": 8.0},
+      {"id": "building_12", "rect": [-55.0, 11.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_13", "rect": [-55.0, -11.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_14", "rect": [-69.0, 11.0, 8.0, 8.0], "height": 6.0},
+      {"id": "building_15", "rect": [-69.0, -11.0, 8.0, 8.0], "height": 6.0},
+      {"id": "shop", "rect": [32.0, -35.0, 10.0, 12.0], "height": 5.0}
+    ],
+    "lot_walls_cx_cy_sx_sy": [[0.0, -44.2, 42.8, 0.4], [-21.2, -34.35, 0.4, 20.1], [21.2, -34.35, 0.4, 20.1], [-20.45, -24.5, 1.9, 0.4], [0.0, -24.5, 31.0, 0.4], [20.45, -24.5, 1.9, 0.4]],
+    "gate_pillars_cx_cy_sx_sy": [[-19.5, -24.5, 0.6, 0.6], [-15.5, -24.5, 0.6, 0.6], [15.5, -24.5, 0.6, 0.6], [19.5, -24.5, 0.6, 0.6]],
+    "trees_xy": [[-18.0, -12.5], [0.0, -12.5], [18.0, -12.5], [-22.0, 12.0], [22.0, 12.0], [-37.0, -10.0], [-37.0, 20.0], [37.5, -17.0], [37.0, 20.0], [-24.0, -48.0], [-8.0, -48.0], [8.0, -48.0], [24.0, -48.0], [-26.0, -34.0], [26.0, -30.0], [-40.0, -30.0], [40.0, -30.0], [0.0, 45.0]],
+    "note": "trees have ~2 m crowns; footpaths and grass are not drivable"
+  }
+}
